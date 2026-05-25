@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">RAG<br><em>Assistant</em></span>
+      </div>
+      <div class="sidebar-meta">
+        <div class="meta-badge">RAG Powered</div>
+        <div class="meta-badge">Vector Search</div>
+        <div class="meta-badge">Grounded AI</div>
+      </div>
+      <div class="sidebar-info">
+        <p class="info-label">Knowledge Base</p>
+        <ul class="kb-topics">
+          <li>🔑 Account &amp; Security</li>
+          <li>💳 Billing &amp; Plans</li>
+          <li>📁 File Storage</li>
+          <li>🔌 API Access</li>
+          <li>👥 Team Collaboration</li>
+          <li>🔔 Notifications</li>
+          <li>🛡️ Privacy &amp; Data</li>
+          <li>💬 Customer Support</li>
+        </ul>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+      <div class="sidebar-footer">
+        <span>Session ID:</span>
+        <code id="sessionDisplay">—</code>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-title">
+          <h1>GenAI Support Assistant</h1>
+          <span class="header-subtitle">Answers grounded in your knowledge base</span>
+        </div>
+        <div class="header-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages-area" id="messagesArea">
+        <div class="welcome-card">
+          <div class="welcome-icon">◈</div>
+          <h2>How can I help you?</h2>
+          <p>I answer questions using your internal knowledge base via semantic search. Try asking about passwords, billing, API access, or team features.</p>
+          <div class="example-queries">
+            <button class="example-btn" onclick="fillExample(this)">How do I reset my password?</button>
+            <button class="example-btn" onclick="fillExample(this)">What storage limits apply to my plan?</button>
+            <button class="example-btn" onclick="fillExample(this)">How do I enable two-factor authentication?</button>
+            <button class="example-btn" onclick="fillExample(this)">Can I export my data?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="typing-label">Retrieving &amp; reasoning…</span>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-row">
+          <textarea
+            id="messageInput"
+            class="message-input"
+            placeholder="Ask anything about your account, billing, security…"
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-meta">
+          <span id="tokenInfo"></span>
+          <span id="chunkInfo"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
